@@ -1,0 +1,111 @@
+
+========================================================================
+  EXPLORATORY DATA ANALYSIS FINDINGS — CLEANED TITANIC DATASET
+========================================================================
+Dataset: cleaned_titanic.csv (891 rows x 11 columns, 0 missing values)
+Overall Survival Rate: 38.38% (342 survived / 549 did not survive)
+
+========================================================================
+  1. SKEWNESS ANALYSIS
+========================================================================
+  - Survived    : skew = +0.4785 -> Approximately Symmetric
+  - Pclass      : skew = -0.6305 -> Moderately Left-skewed (negative)
+  - Age         : skew = +0.1644 -> Approximately Symmetric
+  - SibSp       : skew = +3.6954 -> Highly Right-skewed (positive)
+  - Parch       : skew = +2.7491 -> Highly Right-skewed (positive)
+  - Fare        : skew = +1.0822 -> Highly Right-skewed (positive)
+  - Sex_female  : skew = +0.6189 -> Moderately Right-skewed (positive)
+  - Sex_male    : skew = -0.6189 -> Moderately Left-skewed (negative)
+  - Embarked_C  : skew = +1.5951 -> Highly Right-skewed (positive)
+  - Embarked_Q  : skew = +2.9488 -> Highly Right-skewed (positive)
+  - Embarked_S  : skew = -1.0097 -> Highly Left-skewed (negative)
+
+========================================================================
+  2. CORRELATIONS & MULTICOLLINEARITY
+========================================================================
+Top correlations with target 'Survived' (ordered by |r|):
+  - Sex_male    : r = -0.5434
+  - Sex_female  : r = +0.5434
+  - Pclass      : r = -0.3385
+  - Fare        : r = +0.3174
+  - Embarked_C  : r = +0.1682
+  - Embarked_S  : r = -0.1497
+  - Parch       : r = +0.0816
+  - Age         : r = -0.0606
+  - SibSp       : r = -0.0353
+  - Embarked_Q  : r = +0.0037
+
+Notable inter-feature correlations (|r| >= 0.20):
+  - Sex_female <-> Sex_male: r = -1.0000 [HIGH MULTICOLLINEARITY]
+  - Embarked_C <-> Embarked_S: r = -0.7827 [HIGH MULTICOLLINEARITY]
+  - Pclass <-> Fare: r = -0.7153 [HIGH MULTICOLLINEARITY]
+  - Survived <-> Sex_male: r = -0.5434
+  - Survived <-> Sex_female: r = +0.5434
+  - Embarked_Q <-> Embarked_S: r = -0.4994
+  - SibSp <-> Parch: r = +0.4148
+  - Pclass <-> Age: r = -0.3404
+  - Survived <-> Pclass: r = -0.3385
+  - SibSp <-> Fare: r = +0.3320
+  - Survived <-> Fare: r = +0.3174
+  - Parch <-> Fare: r = +0.2926
+  - Fare <-> Embarked_C: r = +0.2636
+  - Parch <-> Sex_male: r = -0.2455
+  - Parch <-> Sex_female: r = +0.2455
+  - Pclass <-> Embarked_C: r = -0.2433
+  - Age <-> SibSp: r = -0.2396
+  - Fare <-> Sex_female: r = +0.2350
+  - Fare <-> Sex_male: r = -0.2350
+  - Pclass <-> Embarked_Q: r = +0.2210
+
+========================================================================
+  3. ANOMALIES, OUTLIERS & PREPROCESSING ARTIFACTS
+========================================================================
+  - Pclass : Q1=2.000, Q3=3.000, IQR=1.000, 1.5*IQR bounds=[0.500, 4.500], strict outliers=0 (0.00%), at_min=216, at_max=491
+  - Age    : Q1=-0.583, Q3=0.494, IQR=1.077, 1.5*IQR bounds=[-2.200, 2.110], strict outliers=0 (0.00%), at_min=24, at_max=42
+  - SibSp  : Q1=0.000, Q3=1.000, IQR=1.000, 1.5*IQR bounds=[-1.500, 2.500], strict outliers=46 (5.16%), at_min=608, at_max=7
+  - Parch  : Q1=0.000, Q3=0.000, IQR=0.000, 1.5*IQR bounds=[0.000, 0.000], strict outliers=213 (23.91%), at_min=678, at_max=1
+  - Fare   : Q1=-0.788, Q3=0.340, IQR=1.128, 1.5*IQR bounds=[-2.480, 2.032], strict outliers=0 (0.00%), at_min=15, at_max=116
+
+Key Detected Anomalies & Artifacts:
+  - Median Imputation Spike in Age: 202 rows (22.67%) share the exact median standardized Age (-0.0861) due to Task 1 median imputation combining 177 missing ages with existing 28-year-old passengers.
+  - IQR Boundary Pile-ups from Task 1 Capping: Fare has 116 rows (13.02%) clamped at the upper cap (2.0316); Age has 24 rows clamped at lower cap (-2.1996) and 42 rows clamped at upper cap (2.1102).
+  - Zero-Fare Records: 15 rows share the minimum Fare (-1.1747, corresponding to $0 tickets).
+  - Uncapped Discrete Family Outliers: SibSp has 46 rows (>2.5, up to 8) and Parch has 213 rows (>0, up to 6) because Q1=Q3=0 yields IQR=0 for Parch.
+  - Exact Duplicate Feature Vectors: 129 rows (14.48%) are exact duplicates across the 11 retained features after dropping PassengerId, Name, Ticket, and Cabin.
+  - Dummy-Variable Multicollinearity: Sex_female and Sex_male have r = -1.0000; Embarked_C and Embarked_S have r = -0.7827. Drop one reference level per one-hot group before fitting unregularized linear/logistic models.
+
+========================================================================
+  4. PATTERNS & SUBGROUP SURVIVAL TRENDS
+========================================================================
+Survival by Sex:
+  - Female (n=314): 74.20% | Male (n=577): 18.89%
+Survival by Pclass:
+  - Pclass 1 (n=216): 62.96%
+  - Pclass 2 (n=184): 47.28%
+  - Pclass 3 (n=491): 24.24%
+Survival by Pclass x Sex Interaction:
+  - Pclass 1, Male   (n=122): 36.89%
+  - Pclass 1, Female (n= 94): 96.81%
+  - Pclass 2, Male   (n=108): 15.74%
+  - Pclass 2, Female (n= 76): 92.11%
+  - Pclass 3, Male   (n=347): 13.54%
+  - Pclass 3, Female (n=144): 50.00%
+Survival by Family Size (SibSp + Parch + 1):
+  - Solo (1)     (n=537): 30.35%
+  - Small (2-4)  (n=292): 57.88%
+  - Large (5+)   (n= 62): 16.13%
+Survival by Embarkation Port:
+  - Cherbourg (C): n=168, survival=55.36%, mean Pclass=1.89, mean Fare(z)=0.55
+  - Queenstown (Q): n=77, survival=38.96%, mean Pclass=2.91, mean Fare(z)=-0.56
+  - Southampton (S): n=646, survival=33.90%, mean Pclass=2.35, mean Fare(z)=-0.08
+
+========================================================================
+  5. CLEAR FEATURE-LEVEL INFERENCES
+========================================================================
+  - Survived (Target): Moderately imbalanced binary outcome (38.38% survived vs. 61.62% did not survive); stratified train/test splitting and F1/ROC-AUC metrics are recommended over raw accuracy alone.
+  - Sex_female / Sex_male: Strongest single predictor of survival (|r| = 0.5434). Females survived at 74.20% compared to 18.89% for males, reflecting the 'women and children first' evacuation protocol.
+  - Pclass: Strong socio-economic indicator (r = -0.3385 with Survived; r = -0.7153 with Fare). 1st-class passengers survived at 62.96% vs. 47.28% (2nd) and 24.24% (3rd), with 1st- and 2nd-class females exceeding 92% survival.
+  - Fare: Positively associated with survival (r = +0.3174) and right-skewed (skew = +1.0822) even after IQR capping. High-fare passengers paid for upper-deck cabins closer to lifeboats; 116 rows are capped at the upper bound.
+  - Age: Weak linear correlation with survival (r = -0.0606) because effects are non-linear (children had higher survival than middle-aged adults) and diluted by the 202-row median spike (22.67% of dataset).
+  - SibSp & Parch: Individually weak linear correlations with survival (r = -0.0353 and r = +0.0816) and heavily right-skewed (skew = +3.70 and +2.75). Combined as FamilySize, they reveal a non-linear pattern: small families (2-4 members) survived at 57.88% vs. 30.35% for solo travelers and 16.13% for large families (5+).
+  - Embarked (C, Q, S): Southampton dominates volume (72.50%) with lowest survival (33.90%), while Cherbourg (18.86%) shows highest survival (55.36%) largely because Cherbourg passengers had higher average class and fares.

@@ -1,0 +1,78 @@
+
+========================================================================
+  1. DATASET OVERVIEW & SHAPE
+========================================================================
+Rows: 891
+Columns: 11
+Exact duplicate feature rows: 129 (14.48%)
+Target 'Survived' counts: 0 (Did not survive) = 549, 1 (Survived) = 342 | Survival rate = 38.38%
+
+========================================================================
+  2. DATAFRAME INFO (DTYPES & MEMORY)
+========================================================================
+<class 'pandas.DataFrame'>
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 11 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   Survived    891 non-null    int64  
+ 1   Pclass      891 non-null    int64  
+ 2   Age         891 non-null    float64
+ 3   SibSp       891 non-null    int64  
+ 4   Parch       891 non-null    int64  
+ 5   Fare        891 non-null    float64
+ 6   Sex_female  891 non-null    float64
+ 7   Sex_male    891 non-null    float64
+ 8   Embarked_C  891 non-null    float64
+ 9   Embarked_Q  891 non-null    float64
+ 10  Embarked_S  891 non-null    float64
+dtypes: float64(7), int64(4)
+memory usage: 76.7 KB
+
+========================================================================
+  3. MISSING VALUES SUMMARY
+========================================================================
+            missing_count  missing_pct
+Survived                0          0.0
+Pclass                  0          0.0
+Age                     0          0.0
+SibSp                   0          0.0
+Parch                   0          0.0
+Fare                    0          0.0
+Sex_female              0          0.0
+Sex_male                0          0.0
+Embarked_C              0          0.0
+Embarked_Q              0          0.0
+Embarked_S              0          0.0
+
+========================================================================
+  4. DESCRIPTIVE STATISTICS (MEAN, MEDIAN, STD, MIN, QUARTILES, MAX)
+========================================================================
+            count    mean  median     std     min  q1_25%  q3_75%     max
+Survived      891  0.3838  0.0000  0.4866  0.0000  0.0000  1.0000  1.0000
+Pclass        891  2.3086  3.0000  0.8361  1.0000  2.0000  3.0000  3.0000
+Age           891  0.0000 -0.0861  1.0006 -2.1996 -0.5834  0.4940  2.1102
+SibSp         891  0.5230  0.0000  1.1027  0.0000  0.0000  1.0000  8.0000
+Parch         891  0.3816  0.0000  0.8061  0.0000  0.0000  0.0000  6.0000
+Fare          891  0.0000 -0.4686  1.0006 -1.1747 -0.7883  0.3397  2.0316
+Sex_female    891  0.3524  0.0000  0.4780  0.0000  0.0000  1.0000  1.0000
+Sex_male      891  0.6476  1.0000  0.4780  0.0000  0.0000  1.0000  1.0000
+Embarked_C    891  0.1886  0.0000  0.3914  0.0000  0.0000  0.0000  1.0000
+Embarked_Q    891  0.0864  0.0000  0.2811  0.0000  0.0000  0.0000  1.0000
+Embarked_S    891  0.7250  1.0000  0.4468  0.0000  0.0000  1.0000  1.0000
+
+========================================================================
+  5. SPREAD & SHAPE METRICS (IQR, SKEWNESS, KURTOSIS)
+========================================================================
+               iqr  skewness  kurtosis
+Survived    1.0000    0.4785   -1.7750
+Pclass      1.0000   -0.6305   -1.2800
+Age         1.0775    0.1644    0.1295
+SibSp       1.0000    3.6954   17.8804
+Parch       0.0000    2.7491    9.7781
+Fare        1.1280    1.0822   -0.2490
+Sex_female  1.0000    0.6189   -1.6206
+Sex_male    1.0000   -0.6189   -1.6206
+Embarked_C  0.0000    1.5951    0.5457
+Embarked_Q  0.0000    2.9488    6.7103
+Embarked_S  1.0000   -1.0097   -0.9828
